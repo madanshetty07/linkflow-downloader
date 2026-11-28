@@ -1,0 +1,65 @@
+# Dependencies
+node_modules/
+
+# Build & packaging outputs
+dist/
+dist-electron/
+release/
+*.blockmap
+.vite/
+coverage/
+
+# Bundled runtime binaries & executables (downloaded reproducibly per README.md)
+resources/bin/*.exe
+resources/bin/SHA2-256SUMS
+*.exe
+*.dll
+*.msi
+*.msix
+
+# Local databases & user data
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+userData/
+
+# Environment & secrets
+.env
+.env.*
+
+# Logs & temporary files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+tmp/
+temp/
+*.tmp
+*.bak
+*.part
+*.ytdl
+
+# Downloaded media files
+downloads/
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.avi
+*.flv
+*.mp3
+*.m4a
+*.wav
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/

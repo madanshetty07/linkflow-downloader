@@ -1,0 +1,1 @@
+# Keep resources/bin directory tracked in git; place yt-dlp.exe, ffmpeg.exe, and ffprobe.exe here before building.

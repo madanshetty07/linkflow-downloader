@@ -1,0 +1,48 @@
+appId: com.linkflow.downloader
+productName: LinkFlow Downloader
+copyright: Copyright © 2026 LinkFlow
+
+directories:
+  buildResources: build
+  output: release
+
+files:
+  - dist/renderer/**/*
+  - dist-electron/**/*
+  - build/icon.png
+  - build/icon.ico
+  - package.json
+
+extraResources:
+  - from: resources/bin
+    to: bin
+    filter:
+      - "*.exe"
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: LinkFlow-Downloader-${version}-${arch}.${ext}
+
+nsis:
+  artifactName: LinkFlow-Downloader-${version}-${arch}-Setup.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: LinkFlow Downloader
+  uninstallDisplayName: LinkFlow Downloader
+  deleteAppDataOnUninstall: false
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+
+portable:
+  artifactName: LinkFlow-Downloader-${version}-${arch}-Portable.${ext}
