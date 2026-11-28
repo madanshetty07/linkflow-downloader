@@ -83,14 +83,18 @@ export async function analyzeVideoUrl(rawUrl: string): Promise<AnalyzedVideo> {
   let stdout = '';
   try {
     const result = await execFileAsync(ytDlp.path, args, {
-      timeout: 35000,
+      timeout: 60000,
       maxBuffer: 25 * 1024 * 1024,
       windowsHide: true,
     });
     stdout = result.stdout;
   } catch (err) {
-    const execErr = err as { stderr?: string; message?: string };
-    const classified = classifyDownloadError(execErr.stderr || execErr.message || '');
+    const execErr = err as { stderr?: string; message?: string; killed?: boolean; signal?: string };
+    const rawDetail =
+      execErr.killed || execErr.signal === 'SIGTERM'
+        ? 'Request timed out while analyzing video metadata.'
+        : execErr.stderr || execErr.message || '';
+    const classified = classifyDownloadError(rawDetail);
     const outErr = new Error(classified.message);
     (outErr as Error & { suggestion?: string }).suggestion = classified.suggestion;
     logger.warn('analyzer', 'Analysis failed', { url: validation.normalizedUrl, code: classified.code });

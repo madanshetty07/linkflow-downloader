@@ -78,7 +78,7 @@ async function inspectYtDlp(): Promise<BinaryInfo> {
   }
   try {
     const { stdout } = await execFileAsync(resolved.path, ['--version'], {
-      timeout: 5000,
+      timeout: 20000,
       windowsHide: true,
     });
     return {
@@ -111,7 +111,7 @@ async function inspectFfmpegTool(exeName: 'ffmpeg.exe' | 'ffprobe.exe'): Promise
   }
   try {
     const { stdout } = await execFileAsync(resolved.path, ['-version'], {
-      timeout: 5000,
+      timeout: 15000,
       windowsHide: true,
     });
     const firstLine = stdout.trim().split(/\r?\n/)[0] || '';
@@ -226,7 +226,7 @@ export async function updateYtDlp(): Promise<YtDlpUpdateResult> {
 
     fs.writeFileSync(tmpPath, buffer);
     const { stdout } = await execFileAsync(tmpPath, ['--version'], {
-      timeout: 8000,
+      timeout: 20000,
       windowsHide: true,
     });
     const verifiedVersion = stdout.trim().split(/\r?\n/)[0] || latestVersion;
